@@ -175,6 +175,9 @@
       .icon-btn .lbl { display: none; }
       .mobile-note { display: block; }
     }
+      .dl-row .btn { flex: 1; justify-content: center; padding: 11px 12px; }
+    #download:target { outline: 3px solid var(--brand); outline-offset: 2px; }
+    #download { scroll-margin-top: 90px; }
   </style>
 </head>
 <body>
@@ -189,6 +192,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </label>
       <div class="top-right">
+        <a class="icon-btn" href="#download" title="다운로드 (친구와 같이 하기)"><span aria-hidden="true">📥</span><span class="lbl">다운로드</span></a>
         <a class="icon-btn" href="#keys" title="조작법"><span aria-hidden="true">⌨</span><span class="lbl">조작법</span></a>
         <button class="icon-btn" id="theme" title="밝게 · 어둡게"><span aria-hidden="true">◐</span><span class="lbl">화면</span></button>
       </div>
@@ -200,7 +204,7 @@
       <button class="cat on" data-cat="all">전체</button>
       <button class="cat" data-cat="new"><span class="dot" style="background:var(--brand-2)"></span>새로 나온</button>
       <button class="cat" data-cat="horror"><span class="dot" style="background:var(--brand)"></span>공포</button>
-      <button class="cat" data-cat="multi"><span class="dot" style="background:var(--green)"></span>친구랑 같이 (온라인)</button>
+      <button class="cat" data-cat="multi"><span class="dot" style="background:var(--green)"></span>친구랑 같이 (다운로드)</button>
       <button class="cat" data-cat="puzzle"><span class="dot" style="background:var(--accent)"></span>퍼즐·미니게임</button>
       <button class="cat" data-cat="chase"><span class="dot" style="background:#e0465f"></span>추격전</button>
     </div>
@@ -225,12 +229,12 @@
           <a class="btn" href="play/" data-id="pyegyo">폐교 3D 시작하기</a>
         </div>
 
-        <div class="box">
+        <div class="box" id="download">
           <h5>📥 친구와 같이 하기 (다운로드)</h5>
           <p class="muted" style="margin:0 0 10px">NIGHTMARE를 같은 와이파이의 친구와 최대 4명까지 함께해요. 받은 다음 한 사람이 방을 만들고, 나머지는 '방 찾기'로 들어오면 돼요.</p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="btn" href="https://github.com/gunny0712-commits/pyegyo/releases/latest/download/Pyegyo-Windows.zip">윈도우용 받기</a>
-            <a class="btn" href="https://github.com/gunny0712-commits/pyegyo/releases/latest/download/Pyegyo-Mac.zip">맥용 받기</a>
+          <div style="display:flex;gap:8px;flex-wrap:wrap" class="dl-row">
+            <a class="btn btn-main" href="https://github.com/gunny0712-commits/pyegyo/releases/latest/download/Pyegyo-Windows.zip">윈도우용 받기</a>
+            <a class="btn btn-main" href="https://github.com/gunny0712-commits/pyegyo/releases/latest/download/Pyegyo-Mac.zip">맥용 받기</a>
           </div>
           <p class="muted" style="margin:10px 0 0;font-size:13px">처음 켤 때 '네트워크 허용' 창이 뜨면 허용을 눌러 주세요. 맥에서 '열 수 없음'이 뜨면 앱을 우클릭 → 열기.</p>
         </div>
@@ -288,7 +292,7 @@
     //  cats: 분류 버튼 (new · horror · multi · puzzle · chase)
     //  parts: 게임 안에서 고를 수 있는 챕터·모드 (카드에 작게 보여 주기만 한다)
     var GAMES = [
-      { id: 'pyegyo', series: '3D 공포 어드벤처', title: '폐교 3D — 남겨진 것들', img: 'assets/nm2boss.jpg', url: 'play/',
+      { id: 'pyegyo', series: '3D 공포 어드벤처', title: '폐교 3D — 남겨진 것들', img: 'assets/nm2boss.jpg', url: 'play/', download: '#download',
         desc: '손전등 하나로 버려진 학교·호텔·저택·놀이공원을 탐험해요. 혼자 하는 스토리 챕터와 친구 셋까지 함께하는 NIGHTMARE 모드가 들어 있어요.',
         tags: ['혼자 · 최대 4명', '챕터 5개', 'PC'], scary: 4, cats: ['new', 'horror', 'multi', 'puzzle', 'chase'], badges: ['new', 'multi'],
         parts: ['폐교', '백운호텔', '송씨 저택', 'NIGHTMARE 연화예고', 'NIGHTMARE 놀이공원 (베타)'],
@@ -296,7 +300,7 @@
     ];
     var SLIDES = [
       { img: 'assets/hero.jpg', badges: ['new', 'beta'], title: '거인 광대의<br>붉은 서커스 미로', text: '폐교 3D의 NIGHTMARE 챕터 2 베타 공개! 벽 너머로 내려다보는 거인 광대를 피해 오르골을 완성하세요.', game: 'pyegyo' },
-      { img: 'assets/nm2.jpg', badges: ['multi'], title: '친구 셋을 불러<br>함께 탈출', text: '다운로드 버전(윈도우·맥)에서 방을 만들면 같은 와이파이의 친구가 방 찾기로 들어와요. 최대 4명이 함께해요.', game: 'pyegyo' },
+      { img: 'assets/nm2.jpg', badges: ['multi'], title: '친구 셋을 불러<br>함께 탈출', text: '다운로드 버전(윈도우·맥)에서 방을 만들면 같은 와이파이의 친구가 방 찾기로 들어와요. 최대 4명이 함께해요.', game: 'pyegyo', download: true },
       { img: 'assets/ch1.jpg', badges: [], title: '1998년에 문을 닫은<br>월하고등학교', text: '아직 끝나지 않은 숨바꼭질. 폐교 3D 스토리 챕터를 처음부터 즐겨 보세요.', game: 'pyegyo' }
     ];
     var BADGE = { new: '<span class="badge b-new">NEW</span>', beta: '<span class="badge b-beta">베타</span>', multi: '<span class="badge b-multi">협동</span>' };
@@ -336,7 +340,7 @@
         if (!q) return true;
         return (g.title + ' ' + g.series + ' ' + g.desc + ' ' + g.keywords + ' ' + g.tags.join(' ') + ' ' + g.parts.join(' ')).toLowerCase().indexOf(q) >= 0;
       });
-      var titles = { all: '모든 게임', new: '새로 나온 게임', horror: '공포', multi: '친구랑 같이 (온라인)', puzzle: '퍼즐·미니게임', chase: '추격전' };
+      var titles = { all: '모든 게임', new: '새로 나온 게임', horror: '공포', multi: '친구랑 같이 (다운로드)', puzzle: '퍼즐·미니게임', chase: '추격전' };
       document.getElementById('list-title').textContent = q ? '‘' + q + '’ 찾은 결과' : titles[cat];
       document.getElementById('count').textContent = list.length + '개';
       var el = document.getElementById('games');
@@ -353,7 +357,8 @@
             '<p>' + esc(g.desc) + '</p>' +
             '<div class="parts"><b>들어 있는 이야기</b>' + g.parts.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' +
             '<div class="tags">' + g.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + scary + '</div>' +
-            '<div class="game-actions"><a class="btn btn-main" href="' + g.url + '" data-id="' + g.id + '">▶ 게임 시작</a></div>' +
+            '<div class="game-actions"><a class="btn btn-main" href="' + g.url + '" data-id="' + g.id + '">▶ 게임 시작</a>' +
+              (g.download ? '<a class="btn btn-sub" href="' + g.download + '" title="친구와 같이 하기는 다운로드 버전에서">📥 다운로드</a>' : '') + '</div>' +
           '</div></article>';
       }).join('');
       if (!q && cat === 'all') html += '<article class="game soon"><div class="soon-art">＋</div><div class="game-body"><div class="game-series">COMING SOON</div><h4>새 게임 준비 중</h4><p>다음 게임을 만들고 있어요. 완성되면 이 자리에 나타나요!</p></div></article>';
@@ -371,7 +376,8 @@
         d.innerHTML = '<img src="' + s.img + '" alt="">' +
           '<div class="slide-body">' + s.badges.map(function (b) { return BADGE[b]; }).join('') +
           '<h2>' + s.title + '</h2><p>' + esc(s.text) + '</p>' +
-          '<a class="btn btn-play" href="' + g.url + '" data-id="' + g.id + '">▶ 게임 시작</a></div>';
+          '<a class="btn btn-play" href="' + g.url + '" data-id="' + g.id + '">▶ 게임 시작</a>' +
+          (s.download ? '<a class="btn btn-ghost" href="#download">📥 다운로드</a>' : '') + '</div>';
         hero.insertBefore(d, dots);
         var b = document.createElement('button');
         b.setAttribute('aria-label', (i + 1) + '번째 추천');
