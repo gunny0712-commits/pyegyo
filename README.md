@@ -6,11 +6,12 @@
 - **챕터 2 체크아웃 — 숲속의 백운호텔**: 새벽 신고를 받고 출동한 경찰이 2004년 화재 이후 버려진 호텔에 갇힌다. 금고 비밀번호, 지하 미로, 배전반 퍼즐과 비상계단 추격전.
 - **챕터 3 봉인 — 숲속의 송씨 저택**: 흉가 체험 방송 중에 찢어진 부적 한 장. 2층짜리 양옥 대저택과 지하 굿방을 뒤져 부적 네 장을 모아야 한다. 괘종시계 시각 맞추기, 사당 위패 퍼즐, 피아노 따라 치기와 방울 타이밍 미니게임.
 
-- **NIGHTMARE 챕터 1 · 연화예고**: 온라인 협동(최대 4명) 또는 혼자. 안개 낀 교정, 탈이 걸린 본관 복도, '부서진 각시탈'의 추격, 강당의 의식. 메인 메뉴의 NIGHTMARE에서 방을 만들고 네 글자 코드로 친구를 부른다. 온라인 방 서버는 `server/` (도메인에 올리는 방법은 [server/README.md](server/README.md)).
+- **NIGHTMARE 챕터 1 · 연화예고 / 챕터 2 · 놀이공원**: 혼자 또는 협동(최대 4명). 같이 하기는 **다운로드 버전(윈도우·맥)** 에서만 된다. 방장 컴퓨터가 직접 방을 열고(TCP 8787), 같은 와이파이의 친구가 '방 찾기'(UDP 8788 신호)로 들어온다. 따로 서버는 없다.
+  - 받기: [윈도우](https://github.com/gunny0712-commits/pyegyo/releases/latest/download/Pyegyo-Windows.zip) · [맥](https://github.com/gunny0712-commits/pyegyo/releases/latest/download/Pyegyo-Mac.zip)
 
 놀이터(첫 화면): https://gunny0712-commits.github.io/pyegyo/
 게임 바로 열기: https://gunny0712-commits.github.io/pyegyo/play/
-(`#ch1` · `#ch2` · `#ch3` · `#nmsolo` · `#nm2solo` · `#nm` · `#nm2`를 주소 뒤에 붙이면 해당 챕터로 바로 들어간다. 예전 주소에 붙여도 넘어간다)
+(`#ch1` · `#ch2` · `#ch3` · `#nmsolo` · `#nm2solo` 를 주소 뒤에 붙이면 해당 챕터로 바로 들어간다. 예전 주소에 붙여도 넘어간다)
 
 ## 조작
 
